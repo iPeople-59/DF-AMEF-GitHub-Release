@@ -1,0 +1,11 @@
+Module,Setting,Source / Rationale,Selection Timing,Role
+Stage 1: Causal col prune |r|,0.99,Prior (standard near-collinearity cutoff),Pre-test fixed,Eliminates exact/near collinearity before QR
+Stage 1: Inner CV folds,3 forward blocks (45% tail),Prior (expanding time-series CV),Pre-test fixed,Zero-leakage alpha selection with tr_end = vs - h
+Stage 1: HistGBDT,"iter=60, depth=3, lr=0.05, leaf=15, L2=2.0",Prior (shallow regularized tree),Pre-test fixed,Prevents overfitting on ~200-day rolling windows
+Track 1: EWMA-MAE combine,"hl=20 (T+1), hl=12 (T+2/3), p=4",Prior (dev-verified <= 2025-11-04),Pre-test fixed,Unified matured-label adaptive weighting; equal-weight reported in ablation
+Track 1: Base output cap,Single tanh (3*sig_ewma*sqrt(h)),Redundant 2nd tanh & SI-only flat shrinkage removed,Pre-test fixed,Pure base model; L1 flat shrinkage discussed separately in SI boundary analysis
+Track 2: Basis-trend align,0.25 * sqrt(h/7),Prior (volatility square-root scaling),Pre-test fixed,"Modest confirmation boost only when basis, 5d futures, 3d spot agree"
+Track 2: Stage 3a Ridge,"hl=40, refit=10, gain=0.75, clip=min(0.05, 1*sigma_h)",Prior + dimensionless 1-sigma cap,Pre-test fixed,Term-structure residual correction bounded by 1-sigma volatility
+Track 2: Stage 3b Cond. Pullback,"f_div3<=0 gated; pos10>0.80; r5_z>1.0; clip=min(0.05, 1*sigma_h)",Market intuition prior (dev-verified <= 2025-11-04),Pre-test fixed,Captures sparse overbought exhaustion only when futures diverge; sparse tail prevents small-sample tree/Ridge estimation
+Track 2: Latent center cap,EmpQ95 (120d rolling 95% quantile of matured |y_h|),Purely data-driven empirical distribution envelope,Dev-selected (<=2025-11-04),Replaces hardcoded 10%/2σ caps & 16-constant Stage 3c shock router
+Track 2: Stage 4 KDE-Gauss blend,"kde=0.65, hl=30, bw_mult=1.30",Prior (Silverman bandwidth + conservative 1.3x),Pre-test fixed,Trades <0.001 mean RPS for large Worst-5% & Up>10% tail-risk gain

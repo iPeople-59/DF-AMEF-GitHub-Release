@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640pt" height="724pt" viewBox="0 0 640 724">
+  <title>DF-AMEF forecasting architecture</title>
+  <desc>Causal contract and label selection, two predictor views, expert weighting from matured errors, short-track prices and long-track return probabilities.</desc>
+  <g id="outer-frame">
+    <rect x="0" y="0" width="640" height="724" rx="0" stroke="none" fill="#ffffff" stroke-width="0.9" />
+    <rect x="7" y="7" width="626" height="710" rx="0" stroke="#2d3137" fill="none" stroke-width="1" stroke-dasharray="4.25,2.7" />
+  </g>
+  <g id="key">
+    <path d="M72.081 23.200 L89.881 23.200" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.3" />
+    <path d="M94.081 23.200 L89.081 20.400 L89.081 26.000 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+    <text x="103.0812" y="26.7256" font-family="Arial, sans-serif" font-size="11.3px" font-weight="700" text-anchor="start" fill="#1c232c" xml:space="preserve">Forecast flow</text>
+    <path d="M265.082 23.200 L284.176 23.200" stroke-linejoin="round" stroke="#337382" fill="none" stroke-width="1.35" stroke-dasharray="3.1,1.85" />
+    <path d="M288.082 23.200 L283.432 20.596 L283.432 25.804 Z" stroke-linejoin="round" stroke="none" fill="#337382" stroke-width="0" />
+    <text x="297.0818" y="26.7256" font-family="Arial, sans-serif" font-size="11.3px" font-weight="700" text-anchor="start" fill="#1c232c" xml:space="preserve">Weight update</text>
+    <text x="480.595" y="26.7256" font-family="Arial, sans-serif" font-size="11.3px" font-weight="700" text-anchor="start" fill="#1c232c" xml:space="preserve">Adaptive module</text>
+    <g id="mortarboard-key">
+      <path d="M458.375 21.550 L465.435 18.220 L472.575 21.550 L465.435 24.920 Z" fill="#267280" stroke="none" />
+      <path d="M461.015 23.560 L465.435 25.680 L469.795 23.560 L469.795 26.260 L468.895 26.900 L467.745 27.340 L466.495 27.600 L465.435 27.660 L464.045 27.540 L462.695 27.220 L461.745 26.800 L461.015 26.260 Z" fill="#267280" stroke="none" />
+      <path d="M471.025 21.740 L471.755 21.520 L471.755 24.850 L472.425 27.420 L470.395 27.420 L471.025 24.850 Z" fill="#267280" stroke="none" />
+    </g>
+  </g>
+  <g id="model" transform="translate(0,20)">
+    <g id="causal-data-selection">
+      <rect x="19" y="19" width="602" height="95" rx="6" stroke="#7b9277" fill="#d7e3d4" stroke-width="1" />
+      <path d="M28.600 27.200 L41.400 27.200 L36.600 32.900 L36.600 36.500 L33.400 37.900 L33.400 32.900 Z" stroke-linejoin="round" stroke="#567681" fill="none" stroke-width="1.15" />
+      <text x="49" y="36.256" font-family="Arial, sans-serif" font-size="13px" font-weight="700" text-anchor="start" fill="#1c232c" xml:space="preserve">Causal data selector</text>
+      <circle cx="435.86" cy="32.2" r="6.2" stroke="#567681" fill="none" stroke-width="1.2" />
+      <path d="M435.860 32.200 L435.860 28.046" stroke-linejoin="round" stroke="#567681" fill="none" stroke-width="1.15" />
+      <path d="M435.860 32.200 L439.270 33.936" stroke-linejoin="round" stroke="#567681" fill="none" stroke-width="1.15" />
+      <circle cx="435.86" cy="32.2" r="1.05" stroke="none" fill="#567681" stroke-width="0.9" />
+      <text x="607" y="35.8192" font-family="Arial, sans-serif" font-size="11.6px" font-weight="700" text-anchor="end" fill="#1c232c" xml:space="preserve">Forecast cutoff at 17:00 CST</text>
+      <rect x="33" y="45" width="182" height="25" rx="4" stroke="#cbb882" fill="#fbf0d3" stroke-width="1" />
+      <text x="139.5" y="61.2128" font-family="Arial, sans-serif" font-size="11.9px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Spot prices</text>
+      <path d="M76.097 61.000 L81.097 57.100 L87.097 58.900 L92.097 53.000 L98.097 55.200" stroke-linejoin="round" stroke="#567681" fill="none" stroke-width="1.25" />
+      <circle cx="76.097" cy="61.0" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="81.097" cy="57.1" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="87.097" cy="58.9" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="92.097" cy="53.0" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="98.097" cy="55.2" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <path d="M124.000 70.450 L124.000 77.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M124.000 81.350 L126.716 76.500 L121.284 76.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33.0" y="82" width="182" height="23.5" rx="4.4" stroke="#7b9277" fill="#eef4ec" stroke-width="1" />
+      <text x="124" y="97.2756" font-family="Arial, sans-serif" font-size="11.3px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Quote alignment</text>
+      <rect x="229" y="45" width="182" height="25" rx="4" stroke="#cbb882" fill="#fbf0d3" stroke-width="1" />
+      <text x="336.0" y="61.2128" font-family="Arial, sans-serif" font-size="11.9px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Futures curve</text>
+      <path d="M264.651 61.800 L269.651 58.400 L275.651 56.300 L281.651 55.000 L287.651 54.400" stroke-linejoin="round" stroke="#567681" fill="none" stroke-width="1.25" />
+      <circle cx="264.651" cy="61.8" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="269.651" cy="58.4" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="275.651" cy="56.3" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="281.651" cy="55.0" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <circle cx="287.651" cy="54.4" r="1.25" stroke="none" fill="#567681" stroke-width="0.9" />
+      <path d="M320.000 70.450 L320.000 77.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M320.000 81.350 L322.716 76.500 L317.284 76.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="229.0" y="82" width="182" height="23.5" rx="4.4" stroke="#7b9277" fill="#eef4ec" stroke-width="1" />
+      <text x="320" y="97.2756" font-family="Arial, sans-serif" font-size="11.3px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Contract matching</text>
+      <rect x="425" y="45" width="182" height="25" rx="4" stroke="#cbb882" fill="#fbf0d3" stroke-width="1" />
+      <text x="531.375" y="61.2128" font-family="Arial, sans-serif" font-size="11.9px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Market indicators</text>
+      <rect x="451.357" y="57.1" width="3.35" height="6" rx="0.45" stroke="none" fill="#567681" stroke-width="0.9" />
+      <rect x="455.907" y="53.1" width="3.35" height="10" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.9" />
+      <rect x="460.457" y="55.1" width="3.35" height="8" rx="0.45" stroke="none" fill="#567681" stroke-width="0.9" />
+      <rect x="465.007" y="51.1" width="3.35" height="12" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.9" />
+      <rect x="469.557" y="54.1" width="3.35" height="9" rx="0.45" stroke="none" fill="#567681" stroke-width="0.9" />
+      <path d="M516.000 70.450 L516.000 77.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M516.000 81.350 L518.716 76.500 L513.284 76.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="425.0" y="82" width="182" height="23.5" rx="4.4" stroke="#7b9277" fill="#eef4ec" stroke-width="1" />
+      <text x="516" y="97.2756" font-family="Arial, sans-serif" font-size="11.3px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Release-time filter</text>
+    </g>
+    <g id="feature-selection-and-base-models">
+      <rect x="19" y="138" width="602" height="127" rx="0" stroke="#2d3137" fill="none" stroke-width="1" stroke-dasharray="4.25,2.7" />
+      <rect x="27" y="129" width="94" height="18" rx="0" stroke="none" fill="#ffffff" stroke-width="0.9" />
+      <text x="34" y="142.056" font-family="Arial, sans-serif" font-size="13px" font-weight="700" text-anchor="start" fill="#1c232c" xml:space="preserve">Base models</text>
+      <path d="M124.000 114.400 L124.000 125.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.05" />
+      <path d="M320.000 114.400 L320.000 125.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.05" />
+      <path d="M516.000 114.400 L516.000 125.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.05" />
+      <path d="M123.480 125.000 L542.520 125.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.05" />
+      <path d="M172.000 125.000 L172.000 146.284" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M172.000 150.400 L174.744 145.500 L169.256 145.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M394.000 125.000 L394.000 146.284" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M394.000 150.400 L396.744 145.500 L391.256 145.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M542.000 125.000 L542.000 146.284" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M542.000 150.400 L544.744 145.500 L539.256 145.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33.0" y="151" width="278" height="26" rx="4.4" stroke="#cbb882" fill="#fbf0d3" stroke-width="1" />
+      <g id="update-14-feature-selection-and-base-models">
+        <g id="mortarboard-update-14-feature-selection-and-base-models">
+          <path d="M93.816 162.350 L100.876 159.020 L108.016 162.350 L100.876 165.720 Z" fill="#267280" stroke="none" />
+          <path d="M96.456 164.360 L100.876 166.480 L105.236 164.360 L105.236 167.060 L104.336 167.700 L103.186 168.140 L101.936 168.400 L100.876 168.460 L99.486 168.340 L98.136 168.020 L97.186 167.600 L96.456 167.060 Z" fill="#267280" stroke="none" />
+          <path d="M106.466 162.540 L107.196 162.320 L107.196 165.650 L107.866 168.220 L105.836 168.220 L106.466 165.650 Z" fill="#267280" stroke="none" />
+        </g>
+        <text x="180.271" y="167.7128" font-family="Arial, sans-serif" font-size="11.9px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Dual-view QR screening</text>
+      </g>
+      <path d="M98.000 177.450 L98.000 186.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M98.000 190.350 L100.716 185.500 L95.284 185.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33" y="191" width="130" height="24" rx="4" stroke="#cbb882" fill="#ffffff" stroke-width="1" />
+      <rect x="41.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="41.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="41.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="46.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="46.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="46.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="51.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="51.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="51.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="56.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="56.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="56.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="61.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="61.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="61.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="66.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="66.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="66.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="71.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="71.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="71.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <text x="117.7" y="206.4788" font-family="Arial, sans-serif" font-size="11.15px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Full features</text>
+      <path d="M98.000 215.450 L98.000 224.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M98.000 228.350 L100.716 223.500 L95.284 223.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M246.000 177.450 L246.000 186.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M246.000 190.350 L248.716 185.500 L243.284 185.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="181" y="191" width="130" height="24" rx="4" stroke="#cbb882" fill="#ffffff" stroke-width="1" />
+      <rect x="189.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="189.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="189.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="194.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="#b7c1cd" fill="#ffffff" stroke-width="0.5" />
+      <rect x="194.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="#b7c1cd" fill="#ffffff" stroke-width="0.5" />
+      <rect x="194.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="#b7c1cd" fill="#ffffff" stroke-width="0.5" />
+      <rect x="199.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="199.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="199.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="204.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="204.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="204.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="209.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="#b7c1cd" fill="#ffffff" stroke-width="0.5" />
+      <rect x="209.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="#b7c1cd" fill="#ffffff" stroke-width="0.5" />
+      <rect x="209.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="#b7c1cd" fill="#ffffff" stroke-width="0.5" />
+      <rect x="214.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="214.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <rect x="214.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="219.85" y="196.85" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#6587a2" stroke-width="0.5" />
+      <rect x="219.85" y="201.25" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#7b9277" stroke-width="0.5" />
+      <rect x="219.85" y="205.65" width="4.3" height="3.5" rx="0.45" stroke="none" fill="#567681" stroke-width="0.5" />
+      <text x="265.7" y="206.4788" font-family="Arial, sans-serif" font-size="11.15px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">QR-selected</text>
+      <path d="M246.000 215.450 L246.000 224.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M246.000 228.350 L248.716 223.500 L243.284 223.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33.0" y="229" width="130" height="25" rx="4.4" stroke="#bcad89" fill="#f3e8d7" stroke-width="1" />
+      <text x="98" y="245.1504" font-family="Arial, sans-serif" font-size="11.7px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">HistGBDT</text>
+      <rect x="181.0" y="229" width="130" height="25" rx="4.4" stroke="#bcad89" fill="#f3e8d7" stroke-width="1" />
+      <text x="246" y="245.0724" font-family="Arial, sans-serif" font-size="11.45px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Forward-CV Ridge</text>
+      <rect x="329.0" y="151" width="130" height="26" rx="4.4" stroke="#cbb882" fill="#fbf0d3" stroke-width="1" />
+      <text x="394" y="167.51" font-family="Arial, sans-serif" font-size="11.25px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Basis and trend</text>
+      <path d="M394.000 177.450 L394.000 186.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M394.000 190.350 L396.716 185.500 L391.284 185.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="329.0" y="191" width="130" height="24" rx="4.4" stroke="#bcad89" fill="#f3e8d7" stroke-width="1" />
+      <text x="394" y="206.5568" font-family="Arial, sans-serif" font-size="11.4px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Structural ridge</text>
+      <path d="M394.000 215.450 L394.000 224.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M394.000 228.350 L396.716 223.500 L391.284 223.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="329.0" y="229" width="130" height="25" rx="4.4" stroke="#bcad89" fill="#f3e8d7" stroke-width="1" />
+      <g id="update-82-feature-selection-and-base-models">
+        <g id="mortarboard-update-82-feature-selection-and-base-models">
+          <path d="M343.393 239.850 L350.453 236.520 L357.593 239.850 L350.453 243.220 Z" fill="#267280" stroke="none" />
+          <path d="M346.033 241.860 L350.453 243.980 L354.813 241.860 L354.813 244.560 L353.913 245.200 L352.763 245.640 L351.513 245.900 L350.453 245.960 L349.063 245.840 L347.713 245.520 L346.763 245.100 L346.033 244.560 Z" fill="#267280" stroke="none" />
+          <path d="M356.043 240.040 L356.773 239.820 L356.773 243.150 L357.443 245.720 L355.413 245.720 L356.043 243.150 Z" fill="#267280" stroke="none" />
+        </g>
+        <text x="402.271" y="245.0568" font-family="Arial, sans-serif" font-size="11.4px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Volatility blend</text>
+      </g>
+      <rect x="477.0" y="151" width="130" height="26" rx="4.4" stroke="#cbb882" fill="#fbf0d3" stroke-width="1" />
+      <text x="542" y="167.51" font-family="Arial, sans-serif" font-size="11.25px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Basis and returns</text>
+      <path d="M542.000 177.450 L542.000 186.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M542.000 190.350 L544.716 185.500 L539.284 185.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="477.0" y="191" width="130" height="24" rx="4.4" stroke="#bcad89" fill="#f3e8d7" stroke-width="1" />
+      <text x="542" y="206.5568" font-family="Arial, sans-serif" font-size="11.4px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Sign agreement</text>
+      <path d="M542.000 215.450 L542.000 224.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M542.000 228.350 L544.716 223.500 L539.284 223.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="477.0" y="229" width="130" height="25" rx="4.4" stroke="#bcad89" fill="#f3e8d7" stroke-width="1" />
+      <text x="542" y="245.0724" font-family="Arial, sans-serif" font-size="11.45px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Momentum signal</text>
+    </g>
+    <g id="expert-pool">
+      <rect x="19" y="282" width="602" height="196" rx="5.5" stroke="#b58c86" fill="#f9ded7" stroke-width="1" />
+      <rect x="264" y="272" width="112" height="20" rx="5" stroke="#b58c86" fill="#f9ded7" stroke-width="1" />
+      <rect x="263.5" y="283" width="113" height="11" rx="0" stroke="none" fill="#f9ded7" stroke-width="0.9" />
+      <text x="320" y="287.556" font-family="Arial, sans-serif" font-size="13px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Expert pool</text>
+      <path d="M98.000 254.450 L98.000 333.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M98.000 337.350 L100.716 332.500 L95.284 332.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <circle cx="98" cy="272" r="1.8" stroke="none" fill="#343e48" stroke-width="0.9" />
+      <path d="M98.000 272.000 L221.000 272.000 L221.000 297.268" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M221.000 301.300 L223.688 296.500 L218.312 296.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M246.000 254.450 L246.000 297.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M246.000 301.350 L248.716 296.500 L243.284 296.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M394.000 254.450 L394.000 333.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M394.000 337.350 L396.716 332.500 L391.284 332.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M542.000 254.450 L542.000 333.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M542.000 337.350 L544.716 332.500 L539.284 332.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+    </g>
+    <g id="one-day-forecast" transform="translate(0,12)">
+      <rect x="181.0" y="290" width="130" height="23" rx="4.4" stroke="#b58c86" fill="#ffffff" stroke-width="1" />
+      <g id="update-1-one-day-forecast">
+        <g id="mortarboard-update-1-one-day-forecast">
+          <path d="M191.572 299.850 L198.632 296.520 L205.772 299.850 L198.632 303.220 Z" fill="#267280" stroke="none" />
+          <path d="M194.212 301.860 L198.632 303.980 L202.992 301.860 L202.992 304.560 L202.092 305.200 L200.942 305.640 L199.692 305.900 L198.632 305.960 L197.242 305.840 L195.892 305.520 L194.942 305.100 L194.212 304.560 Z" fill="#267280" stroke="none" />
+          <path d="M204.222 300.040 L204.952 299.820 L204.952 303.150 L205.622 305.720 L203.592 305.720 L204.222 303.150 Z" fill="#267280" stroke="none" />
+        </g>
+        <text x="254.271" y="304.9008" font-family="Arial, sans-serif" font-size="10.9px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+1 EWMA blend</text>
+      </g>
+      <path d="M246.000 313.450 L246.000 321.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M246.000 325.350 L248.716 320.500 L243.284 320.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33.0" y="326" width="130" height="36" rx="4.4" stroke="#666666" fill="#dedede" stroke-width="1" />
+      <text x="98" y="341.2511" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Direct tree</text>
+      <text x="98" y="353.9561" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+2 to T+3</text>
+      <rect x="181.0" y="326" width="130" height="36" rx="4.4" stroke="#666666" fill="#dedede" stroke-width="1" />
+      <text x="246" y="341.2511" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Carry-forward</text>
+      <text x="246" y="353.9561" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+1</text>
+      <rect x="329.0" y="326" width="130" height="36" rx="4.4" stroke="#666666" fill="#dedede" stroke-width="1" />
+      <text x="394" y="341.2511" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Adjusted basis</text>
+      <text x="394" y="353.9561" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+2 to T+10</text>
+      <rect x="477.0" y="326" width="130" height="36" rx="4.4" stroke="#666666" fill="#dedede" stroke-width="1" />
+      <text x="542" y="341.2511" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Basis momentum</text>
+      <text x="542" y="353.9561" font-family="Arial, sans-serif" font-size="11.55px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+4 to T+10</text>
+    </g>
+    <g id="horizon-routing" transform="translate(0,12)">
+      <path d="M145.450 376.000 L494.550 376.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.1" />
+      <path d="M246.000 362.450 L246.000 376.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.1" />
+      <circle cx="246" cy="376" r="1.8" stroke="none" fill="#343e48" stroke-width="0.9" />
+      <path d="M394.000 362.450 L394.000 376.000" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.1" />
+      <circle cx="394" cy="376" r="1.8" stroke="none" fill="#343e48" stroke-width="0.9" />
+      <path d="M98.000 362.450 L98.000 402.776" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M98.000 406.850 L100.716 402.000 L95.284 402.000 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M542.000 362.450 L542.000 402.776" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M542.000 406.850 L544.716 402.000 L539.284 402.000 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M146.000 376.450 L146.000 402.776" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M146.000 406.850 L148.716 402.000 L143.284 402.000 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M494.000 376.450 L494.000 402.776" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M494.000 406.850 L496.716 402.000 L491.284 402.000 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="34.5" y="407.5" width="149" height="38" rx="4.4" stroke="#6587a2" fill="#dbe7fa" stroke-width="1" />
+      <text x="109" y="422.9468" font-family="Arial, sans-serif" font-size="12.65px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Short track</text>
+      <rect x="456.5" y="407.5" width="149" height="38" rx="4.4" stroke="#78768b" fill="#e7e5f1" stroke-width="1" />
+      <text x="531" y="422.9468" font-family="Arial, sans-serif" font-size="12.65px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Long track</text>
+      <text x="109" y="437.588" font-family="Arial, sans-serif" font-size="11.5px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+1 to T+3</text>
+      <text x="531" y="437.588" font-family="Arial, sans-serif" font-size="11.5px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">T+4 to T+10</text>
+    </g>
+    <g id="adaptive-weight-update">
+      <rect x="201" y="398" width="238" height="70" rx="5" stroke="#567681" fill="#ffffff" stroke-width="1.05" />
+      <g id="update-1-adaptive-weight-update">
+        <g id="mortarboard-update-1-adaptive-weight-update">
+          <path d="M235.558 408.350 L242.618 405.020 L249.758 408.350 L242.618 411.720 Z" fill="#267280" stroke="none" />
+          <path d="M238.198 410.360 L242.618 412.480 L246.978 410.360 L246.978 413.060 L246.078 413.700 L244.928 414.140 L243.678 414.400 L242.618 414.460 L241.228 414.340 L239.878 414.020 L238.928 413.600 L238.198 413.060 Z" fill="#267280" stroke="none" />
+          <path d="M248.208 408.540 L248.938 408.320 L248.938 411.650 L249.608 414.220 L247.578 414.220 L248.208 411.650 Z" fill="#267280" stroke="none" />
+        </g>
+        <text x="328.271" y="413.7128" font-family="Arial, sans-serif" font-size="11.9px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">EWMA weights by horizon</text>
+      </g>
+      <rect x="212" y="419" width="102" height="19" rx="4.4" stroke="#7b9277" fill="#eef4ec" stroke-width="1" />
+      <text x="263" y="431.8228" font-family="Arial, sans-serif" font-size="10.65px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Matured errors</text>
+      <path d="M314.500 428.500 L321.136 428.500" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.15" />
+      <path d="M325.000 428.500 L320.400 425.924 L320.400 431.076 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="326" y="419" width="102" height="19" rx="4.4" stroke="#7b9277" fill="#eef4ec" stroke-width="1" />
+      <text x="377" y="431.8228" font-family="Arial, sans-serif" font-size="10.65px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">EWMA-MAE</text>
+      <rect x="212.0" y="446" width="216" height="17.5" rx="4.4" stroke="#7b9277" fill="#eef4ec" stroke-width="1" />
+      <text x="320" y="458.182" font-family="Arial, sans-serif" font-size="11px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Normalize expert weights</text>
+      <path d="M377.000 438.200 L377.000 442.174" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.05" />
+      <path d="M377.000 445.450 L379.184 441.550 L374.816 441.550 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M200.500 438.000 L188.106 438.000" stroke-linejoin="round" stroke="#337382" fill="none" stroke-width="1.35" stroke-dasharray="3.1,1.85" />
+      <path d="M184.200 438.000 L188.850 440.604 L188.850 435.396 Z" stroke-linejoin="round" stroke="none" fill="#337382" stroke-width="0" />
+      <path d="M439.500 438.000 L451.894 438.000" stroke-linejoin="round" stroke="#337382" fill="none" stroke-width="1.35" stroke-dasharray="3.1,1.85" />
+      <path d="M455.800 438.000 L451.150 435.396 L451.150 440.604 Z" stroke-linejoin="round" stroke="none" fill="#337382" stroke-width="0" />
+      <path d="M109.000 458.000 L109.000 494.150" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.18" />
+      <path d="M109.000 498.350 L111.800 493.350 L106.200 493.350 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <path d="M531.000 458.000 L531.000 494.150" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.18" />
+      <path d="M531.000 498.350 L533.800 493.350 L528.200 493.350 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+    </g>
+    <g id="dual-track-split">
+      <text x="320" y="492.4312" font-family="Arial, sans-serif" font-size="12.6px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Dual-track split by forecast horizon</text>
+    </g>
+    <g id="short-track">
+      <rect x="19" y="499" width="292" height="186" rx="0" stroke="#92a0b6" fill="#dbe7fa" stroke-width="1" />
+      <text x="165" y="518.0872" font-family="Arial, sans-serif" font-size="13.1px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Point forecasting</text>
+      <rect x="33" y="528" width="264" height="30" rx="4.4" stroke="#6587a2" fill="#bcd7ec" stroke-width="1" />
+      <g id="update-3-short-track">
+        <g id="mortarboard-update-3-short-track">
+          <path d="M115.599 541.350 L122.659 538.020 L129.799 541.350 L122.659 544.720 Z" fill="#267280" stroke="none" />
+          <path d="M118.239 543.360 L122.659 545.480 L127.019 543.360 L127.019 546.060 L126.119 546.700 L124.969 547.140 L123.719 547.400 L122.659 547.460 L121.269 547.340 L119.919 547.020 L118.969 546.600 L118.239 546.060 Z" fill="#267280" stroke="none" />
+          <path d="M128.249 541.540 L128.979 541.320 L128.979 544.650 L129.649 547.220 L127.619 547.220 L128.249 544.650 Z" fill="#267280" stroke="none" />
+        </g>
+        <text x="173.271" y="546.7752" font-family="Arial, sans-serif" font-size="12.1px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Volatility limit</text>
+      </g>
+      <path d="M165.000 558.450 L165.000 562.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M165.000 566.350 L167.716 561.500 L162.284 561.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33" y="567" width="264" height="25" rx="4.4" stroke="#6587a2" fill="#bcd7ec" stroke-width="1" />
+      <text x="165" y="583.2752" font-family="Arial, sans-serif" font-size="12.1px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Single-tanh saturation</text>
+      <path d="M165.000 592.450 L165.000 599.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M165.000 603.350 L167.716 598.500 L162.284 598.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33" y="604" width="264" height="25" rx="4.4" stroke="#6587a2" fill="#bcd7ec" stroke-width="1" />
+      <text x="165" y="620.2752" font-family="Arial, sans-serif" font-size="12.1px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Price conversion</text>
+      <path d="M165.000 629.450 L165.000 636.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M165.000 640.350 L167.716 635.500 L162.284 635.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="33" y="641" width="264" height="32" rx="4.4" stroke="#6587a2" fill="#bcd7ec" stroke-width="1" />
+      <text x="165" y="661.056" font-family="Arial, sans-serif" font-size="13px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Spot prices</text>
+    </g>
+    <g id="long-track">
+      <rect x="329" y="499" width="292" height="186" rx="0" stroke="#2d3137" fill="none" stroke-width="1" stroke-dasharray="4.25,2.7" />
+      <text x="475" y="518.0872" font-family="Arial, sans-serif" font-size="13.1px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Probabilistic forecasting</text>
+      <rect x="343" y="528" width="126" height="30" rx="7" stroke="#78768b" fill="#cccbda" stroke-width="1" />
+      <text x="406" y="540.2392" font-family="Arial, sans-serif" font-size="11.6px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Term-structure</text>
+      <text x="406" y="552.9992" font-family="Arial, sans-serif" font-size="11.6px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">residual</text>
+      <path d="M406.000 558.450 L406.000 562.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M406.000 566.350 L408.716 561.500 L403.284 561.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="481" y="528" width="126" height="30" rx="7" stroke="#78768b" fill="#cccbda" stroke-width="1" />
+      <text x="544" y="540.2392" font-family="Arial, sans-serif" font-size="11.6px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Divergence-gated</text>
+      <text x="544" y="552.9992" font-family="Arial, sans-serif" font-size="11.6px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">pullback</text>
+      <path d="M544.000 558.450 L544.000 562.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M544.000 566.350 L546.716 561.500 L541.284 561.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="343" y="567" width="264" height="25" rx="4.4" stroke="#b48b5b" fill="#f2d3ab" stroke-width="1" />
+      <g id="update-13-long-track">
+        <g id="mortarboard-update-13-long-track">
+          <path d="M364.045 577.850 L371.105 574.520 L378.245 577.850 L371.105 581.220 Z" fill="#267280" stroke="none" />
+          <path d="M366.685 579.860 L371.105 581.980 L375.465 579.860 L375.465 582.560 L374.565 583.200 L373.415 583.640 L372.165 583.900 L371.105 583.960 L369.715 583.840 L368.365 583.520 L367.415 583.100 L366.685 582.560 Z" fill="#267280" stroke="none" />
+          <path d="M376.695 578.040 L377.425 577.820 L377.425 581.150 L378.095 583.720 L376.065 583.720 L376.695 581.150 Z" fill="#267280" stroke="none" />
+        </g>
+        <text x="483.271" y="583.166" font-family="Arial, sans-serif" font-size="11.75px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Volatility envelope and EmpQ95 cap</text>
+      </g>
+      <path d="M475.000 592.450 L475.000 599.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M475.000 603.350 L477.716 598.500 L472.284 598.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="343" y="604" width="264" height="25" rx="4.4" stroke="#b48b5b" fill="#f2d3ab" stroke-width="1" />
+      <text x="475" y="620.244" font-family="Arial, sans-serif" font-size="12.0px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Kernel-Gaussian mixture</text>
+      <path d="M475.000 629.450 L475.000 636.276" stroke-linejoin="round" stroke="#343e48" fill="none" stroke-width="1.12" />
+      <path d="M475.000 640.350 L477.716 635.500 L472.284 635.500 Z" stroke-linejoin="round" stroke="none" fill="#343e48" stroke-width="0" />
+      <rect x="343" y="641" width="264" height="32" rx="4.4" stroke="#6587a2" fill="#bcd6eb" stroke-width="1.1" />
+      <text x="475" y="661.056" font-family="Arial, sans-serif" font-size="13.0px" font-weight="700" text-anchor="middle" fill="#1c232c" xml:space="preserve">Spot return probabilities</text>
+    </g>
+  </g>
+</svg>
